@@ -1,8 +1,12 @@
 # ML-calc
 
-Full-stack **Calculator**: React + TypeScript UI and a Go REST API. **Docker-first** — no local Go or Node install required.
+Full-stack **Calculator**: React + TypeScript UI and a Go REST API service. **Docker-first** — no local Go or Node install required.
 
 Repo: [github.com/MatL-dev/ML-calc](https://github.com/MatL-dev/ML-calc)
+
+Architecture: one Go API process (the assignment’s “backend microservice”) plus one React SPA — not a multi-service mesh. That keeps the domain small, deployable, and easy to test.
+
+AI tooling prompts used during development: [PROMPTS.md](PROMPTS.md).
 
 ## Quick start (recommended)
 
@@ -163,10 +167,18 @@ docker compose run --rm --no-deps frontend npm run test:coverage
 ./test/api-edge-cases.sh
 ```
 
-Browser manual checklist: [`test/MANUAL-CHECKLIST.md`](test/MANUAL-CHECKLIST.md).
+### Coverage summary (latest local run)
+
+| Layer | Approx. statement coverage | Notes |
+|-------|----------------------------|--------|
+| Backend (`go test ./... -cover`) | **~79%** overall | `internal/calc` 100%; `expr` ~82%; `httpapi` ~87%; `cmd/server` untested bootstrap |
+| Frontend (`npm run test:coverage`) | **~81%** statements | Core libs and Calculator/Keypad/Display covered; `App.tsx` / `main.tsx` are thin entrypoints |
+
+Regenerate the numbers with the commands above. Browser manual checklist: [`test/MANUAL-CHECKLIST.md`](test/MANUAL-CHECKLIST.md).
 
 ## Design notes
 
+- **Single API service:** Separate backend container/process from the UI (microservice-style boundary), intentionally one service for this domain.
 - **Docker-first:** Go and Node toolchains run only in containers.
 - **Expression engine:** `backend/internal/expr` (pure package, no HTTP).
 - **UI rules:** `frontend/src/lib/expressionRules.ts` gates keypad/keyboard input.

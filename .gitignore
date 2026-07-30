@@ -6,6 +6,7 @@ server
 # Coverage
 coverage.out
 coverage.html
+coverage
 **/coverage/
 
 # Env

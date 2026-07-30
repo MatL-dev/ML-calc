@@ -1,0 +1,36 @@
+services:
+  backend:
+    image: ml-calc-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: dev
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./backend:/app
+      - go-mod-cache:/go/pkg/mod
+    environment:
+      PORT: "8081"
+    command: ["go", "run", "./cmd/server"]
+
+  frontend:
+    image: ml-calc-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
+    environment:
+      VITE_API_BASE_URL: http://localhost:8081
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+    depends_on:
+      - backend
+
+volumes:
+  go-mod-cache:
+  frontend-node-modules:

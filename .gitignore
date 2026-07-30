@@ -1,0 +1,27 @@
+# Binaries / local artifacts
+*.exe
+*.test
+server
+
+# Coverage
+coverage.out
+coverage.html
+**/coverage/
+
+# Env
+.env
+.env.local
+
+# Frontend (later)
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+*.log
+
